@@ -162,11 +162,8 @@ const handleBookClick = () => {
     <div class="hero-offer">
       <div class="offer-main">
         {{ t('hero.offer.badge') }}
-        <span><br />{{ t('hero.offer.highlight') }}</span>
-      </div>
-      <div class="offer-title">
-        {{ t('hero.offer.title') }}
-        <span class="offer-note">{{ t('hero.offer.note') }}</span>
+        <span>{{ t('hero.offer.highlight') }}</span>
+        <small class="offer-note">{{ t('hero.offer.note') }}</small>
       </div>
       <div
         v-for="(feature, index) in offerFeatures"
@@ -441,26 +438,21 @@ const handleBookClick = () => {
 }
 
 .offer-main {
+  text-align: center;
   font-size: 1.36rem;
   font-weight: 700;
   margin-bottom: 2px;
   letter-spacing: 0.01em;
 }
 .offer-main span {
+  display: block;
   font-weight: 900;
   color: #fff;
   font-size: 1.21em;
 }
-.offer-title {
-  font-size: 1.26rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  margin-bottom: 2px;
-  line-height: 1.22;
-}
 .offer-note {
   display: block;
-  font-size: 1.04rem;
+  font-size: 0.875rem;
   font-weight: 400;
   text-transform: none;
   margin-top: 2px;
@@ -604,15 +596,8 @@ const handleBookClick = () => {
   .offer-main {
     font-size: 1.1rem;
     margin-bottom: 8px;
-    text-align: center;
-  }
-  .offer-title {
-    font-size: 1rem;
-    line-height: 1.3;
-    text-align: center;
   }
   .offer-note {
-    font-size: 0.9rem;
     margin-top: 4px;
   }
   .offer-icons {
@@ -673,12 +658,6 @@ const handleBookClick = () => {
     width: calc(100% - 24px);
     align-items: center;
   }
-  .offer-main {
-    text-align: center;
-  }
-  .offer-title {
-    text-align: center;
-  }
   .offer-icons {
     text-align: center;
   }
@@ -733,11 +712,6 @@ const handleBookClick = () => {
   }
   .offer-main {
     font-size: 1rem;
-    text-align: center;
-  }
-  .offer-title {
-    font-size: 0.9rem;
-    text-align: center;
   }
   .offer-note {
     font-size: 0.8rem;

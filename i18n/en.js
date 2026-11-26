@@ -166,9 +166,8 @@
     },
     offer: {
       badge: 'SPECIAL OFFER:',
-      highlight: 'OVEN INSTALLATION FROM €27.99',
-      title: 'OVEN & COOKTOP INSTALLATION FROM €37.99',
-      note: '(BY CERTIFIED ELECTRICIAN)',
+      highlight: 'A technician at your door within an hour, from €35',
+      note: 'Price excludes 24% VAT.',
       features: ['FAST – SAFE & PROFESSIONAL'],
       cta: 'BOOK NOW',
       ctaAria: 'Book an appointment now',
