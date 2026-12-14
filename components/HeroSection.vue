@@ -708,6 +708,30 @@ const handleBookClick = () => {
     margin-top: 8px;
   }
 }
+@media (max-width: 519px) and (max-height: 610px) {
+  .hero-image-link,
+  .hero-right > .hero-slide-image {
+    height: clamp(165px, 100svh - 365px, 60vw);
+  }
+  .hero-title .mobile-title {
+    font-size: min(8.3vw, 1.85rem);
+  }
+  .mobile-emergency {
+    font-size: min(4.8vw, 1.06rem);
+    margin-top: 5px;
+  }
+  .mobile-services {
+    margin: 10px 0;
+  }
+  .mobile-services li {
+    font-size: min(3.9vw, 0.88rem);
+    gap: 4px;
+  }
+  .hero-buttons .btn {
+    min-height: 45px;
+    padding-block: 9px;
+  }
+}
 @media (min-width: 520px) and (max-width: 950px) and (max-height: 500px) {
   .hero-content {
     flex-direction: row;
