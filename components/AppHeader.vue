@@ -61,7 +61,7 @@ const toggleTheme = () => {
   showThemeFeedback.value = true
   themeFeedbackTimer = setTimeout(() => {
     showThemeFeedback.value = false
-  }, 1000)
+  }, 250)
 }
 
 const onResize = () => {
