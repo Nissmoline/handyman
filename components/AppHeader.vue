@@ -42,6 +42,8 @@ const { t, locale } = useI18n()
 const availableLocales = supportedLocales
 const darkMode = ref(false)
 const themeLabel = computed(() => t(darkMode.value ? 'header.aria.lightTheme' : 'header.aria.darkTheme'))
+const showThemeFeedback = ref(false)
+let themeFeedbackTimer
 let systemTheme
 
 const applyTheme = (dark) => {
@@ -55,6 +57,11 @@ const toggleTheme = () => {
   systemTheme?.removeEventListener('change', followSystemTheme)
   applyTheme(!darkMode.value)
   writePreference('handyman:theme', document.documentElement.dataset.theme)
+  clearTimeout(themeFeedbackTimer)
+  showThemeFeedback.value = true
+  themeFeedbackTimer = setTimeout(() => {
+    showThemeFeedback.value = false
+  }, 1000)
 }
 
 const onResize = () => {
@@ -91,6 +98,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  clearTimeout(themeFeedbackTimer)
   systemTheme?.removeEventListener('change', followSystemTheme)
   window.removeEventListener('resize', onResize)
   window.removeEventListener('scroll', handleScroll)
@@ -192,6 +200,7 @@ watch(
         <button
           type="button"
           class="theme-toggle"
+          :class="{ 'theme-feedback': showThemeFeedback }"
           :aria-label="themeLabel"
           :title="themeLabel"
           @click="toggleTheme"
@@ -439,16 +448,18 @@ watch(
   width: 44px;
   height: 44px;
   flex-shrink: 0;
-  background: var(--theme-tint, #f0f7fc);
+  background: transparent;
   color: var(--theme-sun, #07558b);
   border: 0;
   border-radius: 50%;
   cursor: pointer;
 }
-.theme-toggle:hover {
-  background: var(--theme-hover, #deeffb);
+.theme-toggle:focus {
+  outline: none;
 }
+.theme-toggle.theme-feedback,
 .theme-toggle:focus-visible {
+  background: var(--theme-tint, #f0f7fc);
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
