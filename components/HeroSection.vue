@@ -1,7 +1,7 @@
 ﻿<script setup>
 import { inject, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { CalendarDays, Lightbulb, Phone, PlugZap, PowerOff, Zap } from 'lucide-vue-next'
+import { CalendarDays, Phone, PlugZap, PowerOff, ToggleLeft, Zap } from 'lucide-vue-next'
 
 const openAppointmentPopup = inject('openAppointmentPopup')
 const { t, tm } = useI18n()
@@ -30,9 +30,9 @@ const heroSlides = computed(() => {
 })
 const offerFeatures = computed(() => toStringArray(tm('hero.offer.features')))
 const mobileServices = [
+  { icon: ToggleLeft, label: 'hero.mobile.tripping' },
+  { icon: PlugZap, label: 'hero.mobile.leakage' },
   { icon: PowerOff, label: 'hero.mobile.outages' },
-  { icon: PlugZap, label: 'hero.mobile.sockets' },
-  { icon: Lightbulb, label: 'hero.mobile.lighting' },
 ]
 
 const phoneNumberUrl = 'tel:+306973858321'
@@ -102,6 +102,7 @@ const handleBookClick = () => {
                 </span>
               </h1>
               <div class="mobile-details">
+                <strong class="mobile-emergency">{{ t('hero.mobile.emergency') }}</strong>
                 <p>{{ t('hero.mobile.coverage') }}</p>
                 <ul class="mobile-services">
                   <li v-for="service in mobileServices" :key="service.label">
@@ -605,16 +606,24 @@ const handleBookClick = () => {
   .mobile-details {
     display: block;
   }
+  .mobile-emergency {
+    display: block;
+    margin-top: 8px;
+    font-size: clamp(0.94rem, 4.8vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
   .mobile-details p {
-    margin: 6px 0 0;
-    font-size: clamp(0.95rem, 4.4vw, 1.2rem);
+    margin: 3px 0 0;
+    font-size: clamp(0.88rem, 4vw, 1.1rem);
     line-height: 1.4;
   }
   .mobile-services {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     list-style: none;
-    margin: 22px 0;
+    margin: clamp(12px, 8svh - 34px, 22px) 0;
     padding: 0;
   }
   .mobile-services li {
@@ -721,6 +730,10 @@ const handleBookClick = () => {
   .hero-title .mobile-title {
     font-size: min(5vw, 2.25rem);
   }
+  .mobile-emergency {
+    margin-top: 3px;
+    font-size: min(3vw, 1.1rem);
+  }
   .mobile-details p {
     font-size: 1rem;
   }
@@ -743,6 +756,9 @@ const handleBookClick = () => {
   }
 }
 @media (min-width: 520px) and (max-width: 950px) and (max-height: 350px) {
+  .mobile-details p {
+    display: none;
+  }
   .mobile-services svg {
     width: 22px;
     height: 22px;

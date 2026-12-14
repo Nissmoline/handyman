@@ -73,10 +73,11 @@
   },
   hero: {
     mobile: {
+      emergency: 'Emergency electrical repairs',
       coverage: 'Athens, Piraeus and all of Attica',
-      outages: 'Power outages',
-      sockets: 'Sockets & switches',
-      lighting: 'Lighting installation',
+      tripping: 'RCD keeps tripping?',
+      leakage: 'Current leakage?',
+      outages: 'Power gone out?',
     },
     title: {
       main: 'Electrician in Athens 24/7',
