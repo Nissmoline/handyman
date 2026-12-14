@@ -72,6 +72,12 @@
     creditPrefix: 'Website created by:',
   },
   hero: {
+    mobile: {
+      coverage: 'Athens, Piraeus and all of Attica',
+      outages: 'Power outages',
+      sockets: 'Sockets & switches',
+      lighting: 'Lighting installation',
+    },
     title: {
       main: 'Electrician in Athens 24/7',
       highlight: 'Emergency Electrician Near Me',

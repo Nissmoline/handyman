@@ -1,6 +1,7 @@
 ﻿<script setup>
 import { inject, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { CalendarDays, Lightbulb, Phone, PlugZap, PowerOff, Zap } from 'lucide-vue-next'
 
 const openAppointmentPopup = inject('openAppointmentPopup')
 const { t, tm } = useI18n()
@@ -28,6 +29,11 @@ const heroSlides = computed(() => {
   ]
 })
 const offerFeatures = computed(() => toStringArray(tm('hero.offer.features')))
+const mobileServices = [
+  { icon: PowerOff, label: 'hero.mobile.outages' },
+  { icon: PlugZap, label: 'hero.mobile.sockets' },
+  { icon: Lightbulb, label: 'hero.mobile.lighting' },
+]
 
 const phoneNumberUrl = 'tel:+306973858321'
 
@@ -87,8 +93,23 @@ const handleBookClick = () => {
           >
             <div class="hero-left">
               <h1 class="hero-title">
-                {{ slide.title?.main }}<br /><span>{{ slide.title?.highlight }}</span>
+                <span class="desktop-title">
+                  {{ slide.title?.main }}<br /><span>{{ slide.title?.highlight }}</span>
+                </span>
+                <span class="mobile-title">
+                  <Zap aria-hidden="true" fill="currentColor" />
+                  {{ slide.serviceLabel }} <strong>24/7</strong>
+                </span>
               </h1>
+              <div class="mobile-details">
+                <p>{{ t('hero.mobile.coverage') }}</p>
+                <ul class="mobile-services">
+                  <li v-for="service in mobileServices" :key="service.label">
+                    <component :is="service.icon" :size="30" aria-hidden="true" />
+                    <span>{{ t(service.label) }}</span>
+                  </li>
+                </ul>
+              </div>
               <div class="hero-desc">
                 <p
                   v-for="(paragraph, index) in toStringArray(slide.description)"
@@ -112,6 +133,7 @@ const handleBookClick = () => {
                   :aria-label="t('hero.buttons.callAria')"
                   @click.prevent="handleCallClick"
                 >
+                  <Phone aria-hidden="true" :size="21" />
                   {{ t('hero.buttons.call') }}
                 </a>
                 <button
@@ -120,6 +142,7 @@ const handleBookClick = () => {
                   type="button"
                   :aria-label="t('hero.buttons.bookAria')"
                 >
+                  <CalendarDays aria-hidden="true" :size="20" />
                   {{ t('hero.buttons.book') }}
                 </button>
               </div>
@@ -282,11 +305,19 @@ const handleBookClick = () => {
   margin: 0 0 24px 0;
   line-height: 1.08;
 }
-.hero-title span {
+.desktop-title {
+  font-weight: inherit;
+}
+.desktop-title span {
   font-weight: 700;
   font-size: 2.05rem;
   display: block;
   margin-top: 0.17em;
+}
+.mobile-title,
+.mobile-details,
+.hero-buttons svg {
+  display: none;
 }
 .hero-desc {
   font-size: 1.13rem;
@@ -502,79 +533,132 @@ const handleBookClick = () => {
   }
 }
 
-@media (max-width: 750px) {
+@media (max-width: 768px), (max-width: 950px) and (max-height: 500px) {
   .hero-root {
-    margin-top: -20px;
+    --electric-yellow: #ffcf34;
+    padding: 0 0 32px;
   }
   .hero-content {
-    flex-direction: column;
-    padding: 20px 16px 40px;
-    align-items: center;
-    text-align: center;
-    justify-content: center;
-    min-height: auto;
-  }
-  .hero-left {
-    padding-top: 0;
-    width: 100%;
     max-width: 100%;
+    flex-direction: column;
+    padding: 0 0 64px;
+    text-align: center;
   }
   .hero-right {
+    order: -1;
+    flex: none;
     width: 100%;
-    justify-content: center;
     min-width: 0;
+    margin: 0;
   }
   .hero-image-link,
   .hero-right > .hero-slide-image {
     width: 100%;
-    max-width: 493px;
-    margin-left: 0;
-    margin-bottom: 0;
-    margin-right: 0;
+    max-width: none;
+    height: min(62vw, 310px);
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    mask-image: linear-gradient(black 50%, transparent);
   }
-  .hero-title {
-    font-size: 2rem;
-    line-height: 1.1;
-    margin-bottom: 20px;
-    text-align: center;
+  .hero-right .hero-slide-image,
+  .hero-right .hero-image-link > .hero-slide-image {
+    object-position: 50% 9%;
+    border-radius: 0;
+    box-shadow: none;
   }
-  .hero-title span {
-    font-size: 1.6rem;
-    margin-top: 0.2em;
-    text-align: center;
+  .hero-left {
+    flex: none;
+    width: 100%;
+    max-width: 500px;
+    margin: -38px auto 0;
+    padding: 0 16px;
+    position: relative;
+    z-index: 1;
   }
+  .desktop-title,
   .hero-desc {
-  font-size: 1.13rem;
-  margin-bottom: 34px;
-  line-height: 1.43;
-  font-weight: 400;
-  letter-spacing: 0.005em;
-}
-.hero-desc-list {
-  list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
-}
-.hero-desc-list li {
-  position: relative;
-  padding-left: 18px;
-  margin-bottom: 6px;
-}
-.hero-desc-list li::before {
-  content: '•';
-  position: absolute;
-  left: 0;
-  color: #fff;
-  font-size: 1.1em;
-  line-height: 1;
-}
+    display: none;
+  }
+  .hero-left .hero-title {
+    margin: 0;
+  }
+  .hero-title .mobile-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22em;
+    font-size: clamp(1.6rem, 8.3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .mobile-title svg {
+    width: 1em;
+    height: 1em;
+    color: var(--electric-yellow);
+  }
+  .mobile-title strong {
+    color: var(--electric-yellow);
+    font-weight: inherit;
+  }
+  .mobile-details {
+    display: block;
+  }
+  .mobile-details p {
+    margin: 6px 0 0;
+    font-size: clamp(0.95rem, 4.4vw, 1.2rem);
+    line-height: 1.4;
+  }
+  .mobile-services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    list-style: none;
+    margin: 22px 0;
+    padding: 0;
+  }
+  .mobile-services li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 0 4px;
+    font-size: clamp(0.8rem, 3.8vw, 1rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .mobile-services li + li {
+    border-left: 1px solid rgb(255 255 255 / 28%);
+  }
+  .mobile-services svg {
+    color: var(--electric-yellow);
+  }
+  .mobile-services span {
+    max-width: 6.2em;
+  }
   .hero-buttons {
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     align-items: center;
-    margin: 0 auto;
-    width: 100%;
-    padding-top: 10px;
+  }
+  .hero-buttons .btn {
+    gap: 10px;
+    max-width: 370px;
+    min-height: 50px;
+    font-size: 1rem;
+    border-radius: 10px;
+  }
+  .hero-buttons svg {
+    display: block;
+  }
+  .hero-buttons a {
+    color: #042e50;
+    background: var(--electric-yellow);
+    border-color: var(--electric-yellow);
+  }
+  .hero-buttons a:hover {
+    background: #ffdc65;
+    border-color: #ffdc65;
   }
   .hero-dots-main {
     margin-top: 6px;
@@ -615,41 +699,64 @@ const handleBookClick = () => {
     margin-top: 8px;
   }
 }
-@media (max-width: 500px) {
+@media (min-width: 520px) and (max-width: 950px) and (max-height: 500px) {
   .hero-content {
-    padding: 16px 12px 32px;
-    text-align: center;
-  }
-  .hero-left {
-    width: 100%;
-    text-align: center;
-  }
-  .hero-title {
-    font-size: 1.8rem;
-    text-align: center;
-  }
-  .hero-title span {
-    font-size: 1.4rem;
-    text-align: center;
-  }
-  .hero-desc {
-    font-size: 0.95rem;
-    text-align: center;
-  }
-  .btn {
-    padding: 12px 16px;
-    font-size: 0.95rem;
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 48px;
   }
   .hero-right {
-    width: 100%;
-    justify-content: center;
+    flex: 1;
   }
   .hero-image-link,
   .hero-right > .hero-slide-image {
-    width: 100%;
-    max-width: 435px;
-    margin-left: auto;
-    margin-right: auto;
+    height: clamp(190px, 100svh - 130px, 320px);
+    mask-image: linear-gradient(to right, black 68%, transparent);
+  }
+  .hero-left {
+    width: 65%;
+    padding: 6px 16px 6px 0;
+    margin: 0;
+  }
+  .hero-title .mobile-title {
+    font-size: min(5vw, 2.25rem);
+  }
+  .mobile-details p {
+    font-size: 1rem;
+  }
+  .mobile-services {
+    margin: clamp(6px, 15svh - 42px, 16px) 0;
+  }
+  .mobile-services li {
+    font-size: 0.875rem;
+  }
+  .hero-buttons {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .hero-buttons .btn {
+    min-width: 0;
+    min-height: 46px;
+    gap: 6px;
+    padding: 8px 4px;
+    font-size: clamp(0.75rem, 2.1vw, 0.94rem);
+  }
+}
+@media (min-width: 520px) and (max-width: 950px) and (max-height: 350px) {
+  .mobile-services svg {
+    width: 22px;
+    height: 22px;
+  }
+  .mobile-services li {
+    gap: 2px;
+  }
+  .hero-buttons svg {
+    display: none;
+  }
+}
+@media (max-width: 500px) {
+  .hero-content {
+    padding-bottom: 54px;
   }
   .hero-offer {
     margin: -30px 12px 0;
@@ -670,39 +777,7 @@ const handleBookClick = () => {
 
 @media (max-width: 480px) {
   .hero-root {
-    margin-top: -12px;
-  }
-  .hero-content {
-    padding: 12px 8px 24px;
-    text-align: center;
-  }
-  .hero-left {
-    width: 100%;
-    text-align: center;
-  }
-  .hero-title {
-    font-size: 1.6rem;
-    text-align: center;
-  }
-  .hero-title span {
-    font-size: 1.3rem;
-    text-align: center;
-  }
-  .hero-desc {
-    font-size: 0.9rem;
-    margin-bottom: 20px;
-    text-align: center;
-  }
-  .hero-right {
-    width: 100%;
-    justify-content: center;
-  }
-  .hero-image-link,
-  .hero-right > .hero-slide-image {
-    width: 100%;
-    max-width: 377px;
-    margin-left: auto;
-    margin-right: auto;
+    padding-top: 4px;
   }
   .hero-offer {
     margin: -25px 8px 0;
