@@ -26,21 +26,21 @@ const areas = computed(() => {
 <style scoped>
 .serviced-areas {
   padding: 40px 20px;
-  background: #f1f5f9;
+  background: var(--theme-soft, #f1f5f9);
   text-align: center;
 }
 
 h2 {
   font-size: 2rem;
   font-weight: 800;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   margin-bottom: 20px;
 }
 
 p {
   font-size: 1.1rem;
   line-height: 1.7;
-  color: #333;
+  color: var(--theme-text, #333);
   max-width: 800px;
   margin: 0 auto 20px auto;
 }
@@ -57,8 +57,8 @@ p {
 }
 
 .areas-list li {
-  background: #fff;
-  color: #044877;
+  background: var(--theme-surface, #fff);
+  color: var(--theme-heading, #044877);
   padding: 10px 18px;
   border-radius: 5px;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);

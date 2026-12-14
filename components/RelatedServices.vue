@@ -52,7 +52,7 @@ const relatedLinks = computed(() =>
 .related-services {
   margin-top: 44px;
   padding-top: 28px;
-  border-top: 1px solid #dbe5ef;
+  border-top: 1px solid var(--theme-line, #dbe5ef);
 }
 
 .related-services h2 {
@@ -71,9 +71,9 @@ const relatedLinks = computed(() =>
   flex-direction: column;
   justify-content: space-between;
   padding: 20px;
-  border: 1px solid #dbe5ef;
+  border: 1px solid var(--theme-line, #dbe5ef);
   border-radius: 8px;
-  background: #f8fbfd;
+  background: var(--theme-soft, #f8fbfd);
   color: inherit;
   text-decoration: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
@@ -81,7 +81,7 @@ const relatedLinks = computed(() =>
 
 .related-services__card:hover,
 .related-services__card:focus-visible {
-  border-color: #044877;
+  border-color: var(--theme-link, #044877);
   box-shadow: 0 10px 24px rgba(4, 72, 119, 0.12);
   transform: translateY(-2px);
   outline: none;
@@ -97,7 +97,7 @@ const relatedLinks = computed(() =>
 }
 
 .related-services__card span {
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-weight: 700;
 }
 </style>

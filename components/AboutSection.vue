@@ -76,7 +76,7 @@ const closingParagraphs = computed(() => toStringArray(tm('about.expanded.closin
 </template>
 <style scoped>
 .about-root {
-  background: #f8fafb;
+  background: var(--theme-soft, #f8fafb);
   padding: 68px 0 44px 0;
   width: 100vw;
 }
@@ -91,14 +91,14 @@ const closingParagraphs = computed(() => toStringArray(tm('about.expanded.closin
   font-size: 2.12rem;
   font-weight: 800;
   margin-bottom: 30px;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   letter-spacing: 0.02em;
   text-align: center;
 }
 
 .about-content {
   font-size: 1.14rem;
-  color: #243648;
+  color: var(--theme-text, #243648);
   font-weight: 400;
   line-height: 1.65;
   text-align: justify;
@@ -111,7 +111,7 @@ const closingParagraphs = computed(() => toStringArray(tm('about.expanded.closin
 .about-list {
   list-style: disc inside;
   margin-bottom: 22px;
-  color: #0d345a;
+  color: var(--theme-heading, #0d345a);
   font-size: 1.09rem;
   padding-left: 0;
   line-height: 1.45;
@@ -126,21 +126,21 @@ const closingParagraphs = computed(() => toStringArray(tm('about.expanded.closin
 .about-seo {
   font-size: 1.08rem;
   margin-top: 12px;
-  color: #e92127;
+  color: var(--theme-alert, #e92127);
   font-weight: 600;
   text-align: center;
 }
 .about-readmore {
   display: inline-block;
   cursor: pointer;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-weight: 600;
   margin: 10px 0;
-  border-bottom: 1px dashed #044877;
+  border-bottom: 1px dashed var(--theme-link, #044877);
   transition: color 0.2s;
 }
 .about-readmore:hover {
-  color: #e92127;
+  color: var(--theme-alert, #e92127);
 }
 .btn {
   display: inline-flex;
@@ -154,7 +154,7 @@ const closingParagraphs = computed(() => toStringArray(tm('about.expanded.closin
   font-size: 1.07rem;
   border: 2px solid #fff;
   background: transparent;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   cursor: pointer;
   font-weight: 500;
   transition: 0.19s;
@@ -166,7 +166,7 @@ const closingParagraphs = computed(() => toStringArray(tm('about.expanded.closin
 
 .btn-outline {
   background: transparent;
-  border: 2px solid #044877;
+  border: 2px solid var(--theme-link, #044877);
 }
 
 .btn-outline:hover:enabled {

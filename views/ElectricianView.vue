@@ -474,8 +474,8 @@ const electricianGalleryPhotos = computed(() =>
   width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
-  background: #f8fafb;
-  color: #243648;
+  background: var(--theme-soft, #f8fafb);
+  color: var(--theme-text, #243648);
 }
 
 .electrician-hero {
@@ -594,12 +594,12 @@ const electricianGalleryPhotos = computed(() =>
 .electrician-band--white,
 .electrician-seo-section,
 .electrician-photo-section {
-  background: #fff;
+  background: var(--theme-surface, #fff);
 }
 
 .electrician-band--soft,
 .electrician-seo-section--soft {
-  background: #f8fafb;
+  background: var(--theme-soft, #f8fafb);
 }
 
 .electrician-section-inner {
@@ -612,7 +612,7 @@ const electricianGalleryPhotos = computed(() =>
 .electrician-section-inner > h2,
 .electrician-info-card h2 {
   margin: 0 0 22px;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-size: 2rem;
   line-height: 1.2;
   font-weight: 800;
@@ -623,7 +623,7 @@ const electricianGalleryPhotos = computed(() =>
 .electrician-section-inner > p {
   max-width: 860px;
   margin: 0 auto 22px;
-  color: #263241;
+  color: var(--theme-text, #263241);
   font-size: 1.06rem;
   line-height: 1.65;
 }
@@ -634,12 +634,12 @@ const electricianGalleryPhotos = computed(() =>
   justify-content: center;
   gap: 12px;
   margin-bottom: 16px;
-  color: #e92127;
+  color: var(--theme-alert, #e92127);
 }
 
 .section-heading h2 {
   margin: 0;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-size: 2rem;
   line-height: 1.2;
   font-weight: 800;
@@ -649,16 +649,16 @@ const electricianGalleryPhotos = computed(() =>
 .electrician-emergency {
   max-width: 940px;
   padding: 28px;
-  border: 1px solid #f0c8ca;
+  border: 1px solid var(--theme-line, #f0c8ca);
   border-radius: 8px;
-  background: #fff8f8;
+  background: var(--theme-alert-bg, #fff8f8);
   box-shadow: 0 8px 24px rgba(4, 72, 119, 0.07);
   box-sizing: border-box;
 }
 
 .electrician-emergency p {
   margin: 0;
-  color: #263241;
+  color: var(--theme-text, #263241);
   font-size: 1.08rem;
   line-height: 1.65;
   text-align: center;
@@ -689,9 +689,9 @@ const electricianGalleryPhotos = computed(() =>
 .pillar-factor-card,
 .pillar-scenario-card,
 .faq-item {
-  border: 1px solid rgba(4, 72, 119, 0.1);
+  border: 1px solid var(--theme-line, rgba(4, 72, 119, 0.1));
   border-radius: 8px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   box-shadow: 0 2px 8px rgba(22, 54, 77, 0.14);
 }
 
@@ -700,7 +700,7 @@ const electricianGalleryPhotos = computed(() =>
   align-items: flex-start;
   gap: 14px;
   padding: 20px;
-  color: #233245;
+  color: var(--theme-text, #233245);
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -709,7 +709,7 @@ const electricianGalleryPhotos = computed(() =>
 .electrician-reason-grid svg,
 .electrician-info-card > svg {
   flex: 0 0 auto;
-  color: #164087;
+  color: var(--theme-heading, #164087);
 }
 
 .electrician-area-list {
@@ -727,14 +727,14 @@ const electricianGalleryPhotos = computed(() =>
   gap: 8px;
   padding: 10px 16px;
   border-radius: 5px;
-  background: #fff;
-  color: #044877;
+  background: var(--theme-surface, #fff);
+  color: var(--theme-heading, #044877);
   font-weight: 700;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 .electrician-area-list svg {
-  color: #269b7c;
+  color: var(--theme-success, #269b7c);
 }
 
 .electrician-reason-grid {
@@ -770,7 +770,7 @@ const electricianGalleryPhotos = computed(() =>
 
 .electrician-info-card p,
 .electrician-info-card li {
-  color: #263241;
+  color: var(--theme-text, #263241);
   font-size: 1.02rem;
   line-height: 1.6;
 }
@@ -789,13 +789,13 @@ const electricianGalleryPhotos = computed(() =>
 }
 
 .electrician-info-card :deep(a) {
-  color: #0b6ea8;
+  color: var(--theme-link, #0b6ea8);
   font-weight: 700;
 }
 
 .electrician-cta-strip {
   padding: 26px 20px 58px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
 }
 
 .electrician-cta-strip .contact-buttons,
@@ -857,8 +857,8 @@ const electricianGalleryPhotos = computed(() =>
 
 .btn-primary {
   color: #fff;
-  background-color: #e92127;
-  border-color: #e92127;
+  background-color: var(--theme-call, #e92127);
+  border-color: var(--theme-call, #e92127);
   box-shadow: 0 10px 24px rgba(233, 33, 39, 0.22);
 }
 
@@ -870,15 +870,15 @@ const electricianGalleryPhotos = computed(() =>
 
 .btn-secondary {
   color: #fff;
-  background-color: #25d366;
-  border-color: #25d366;
+  background-color: var(--theme-whatsapp, #25d366);
+  border-color: var(--theme-whatsapp, #25d366);
   box-shadow: 0 10px 24px rgba(37, 211, 102, 0.22);
 }
 
 .btn-secondary:hover,
 .btn-secondary:focus-visible {
-  background-color: #128c7e;
-  border-color: #128c7e;
+  background-color: var(--theme-whatsapp-hover, #128c7e);
+  border-color: var(--theme-whatsapp-hover, #128c7e);
 }
 
 .featured-electrician-photo,
@@ -892,13 +892,13 @@ const electricianGalleryPhotos = computed(() =>
   width: 100%;
   height: auto;
   border-radius: 8px;
-  border: 1px solid #dbe5ef;
-  background: #eef5fb;
+  border: 1px solid var(--theme-line, #dbe5ef);
+  background: var(--theme-tint, #eef5fb);
 }
 
 .featured-electrician-photo figcaption {
   margin-top: 12px;
-  color: #24435d;
+  color: var(--theme-muted, #24435d);
   font-weight: 700;
   line-height: 1.5;
 }
@@ -911,14 +911,14 @@ const electricianGalleryPhotos = computed(() =>
 
 .electrician-photo-card {
   overflow: hidden;
-  border: 1px solid #dbe5ef;
+  border: 1px solid var(--theme-line, #dbe5ef);
   border-radius: 8px;
-  background: #f8fbfd;
+  background: var(--theme-soft, #f8fbfd);
 }
 
 .electrician-photo-card img {
   border: 0;
-  border-bottom: 1px solid #dbe5ef;
+  border-bottom: 1px solid var(--theme-line, #dbe5ef);
   border-radius: 0;
 }
 
@@ -929,12 +929,12 @@ const electricianGalleryPhotos = computed(() =>
 }
 
 .electrician-photo-card strong {
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-size: 1rem;
 }
 
 .electrician-photo-card span {
-  color: #36536b;
+  color: var(--theme-muted, #36536b);
   line-height: 1.55;
 }
 
@@ -942,7 +942,7 @@ const electricianGalleryPhotos = computed(() =>
 .electrician-photo-section h2,
 .electrician-seo-summary h2,
 .electrician-final-cta h2 {
-  color: #044877;
+  color: var(--theme-heading, #044877);
 }
 
 .electrician-seo-section p,
@@ -957,7 +957,7 @@ const electricianGalleryPhotos = computed(() =>
 .pillar-scenario-card p,
 .review-guide-card p,
 .faq-item p {
-  color: #263241;
+  color: var(--theme-text, #263241);
   font-size: 1.03rem;
   line-height: 1.65;
 }
@@ -1014,12 +1014,12 @@ const electricianGalleryPhotos = computed(() =>
 .review-guide-card h3,
 .faq-item h3 {
   margin-top: 0;
-  color: #164087;
+  color: var(--theme-heading, #164087);
   line-height: 1.3;
 }
 
 .pillar-area-search {
-  background: #fff;
+  background: var(--theme-surface, #fff);
 }
 
 .pillar-area-cluster h3 {
@@ -1039,8 +1039,8 @@ const electricianGalleryPhotos = computed(() =>
   padding: 8px 11px;
   border: 1px solid rgba(10, 127, 208, 0.2);
   border-radius: 5px;
-  color: #0b5f98;
-  background: #eef7fc;
+  color: var(--theme-link, #0b5f98);
+  background: var(--theme-tint, #eef7fc);
   font-size: 0.94rem;
   font-weight: 800;
   line-height: 1.2;
@@ -1065,8 +1065,8 @@ const electricianGalleryPhotos = computed(() =>
   padding: 7px 10px;
   border: 1px solid rgba(38, 155, 124, 0.28);
   border-radius: 5px;
-  color: #0e725d;
-  background: #ecfaf5;
+  color: var(--theme-success, #0e725d);
+  background: var(--theme-success-bg, #ecfaf5);
   font-size: 0.9rem;
   font-weight: 800;
   text-decoration: none;
@@ -1083,7 +1083,7 @@ const electricianGalleryPhotos = computed(() =>
 
 .local-area-card__link:hover h3,
 .local-area-card__link:focus-visible h3 {
-  color: #0a7fd0;
+  color: var(--theme-link, #0a7fd0);
 }
 
 .local-area-card__link:focus-visible {
@@ -1093,22 +1093,22 @@ const electricianGalleryPhotos = computed(() =>
 }
 
 .electrician-review-guide {
-  background: #fff;
+  background: var(--theme-surface, #fff);
 }
 
 .review-guide-note {
   border-left: 4px solid #0a7fd0;
   margin: 18px 0 22px;
   padding: 12px 16px;
-  background: #f1f8ff;
+  background: var(--theme-tint, #f1f8ff);
   border-radius: 0 8px 8px 0;
   font-weight: 700;
 }
 
 .review-guide-card {
-  border: 1px solid rgba(4, 72, 119, 0.1);
+  border: 1px solid var(--theme-line, rgba(4, 72, 119, 0.1));
   border-radius: 8px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   box-shadow: 0 2px 8px rgba(22, 54, 77, 0.14);
 }
 
@@ -1132,17 +1132,17 @@ const electricianGalleryPhotos = computed(() =>
 }
 
 .review-guide-area {
-  background: #eaf7ff;
-  color: #044877;
+  background: var(--theme-tint, #eaf7ff);
+  color: var(--theme-heading, #044877);
 }
 
 .review-guide-service {
-  background: #eef7f2;
-  color: #14613d;
+  background: var(--theme-success-bg, #eef7f2);
+  color: var(--theme-success, #14613d);
 }
 
 .electrician-seo-summary {
-  background: #f4fbf8;
+  background: var(--theme-success-bg, #f4fbf8);
 }
 
 .related-searches {
@@ -1155,11 +1155,11 @@ const electricianGalleryPhotos = computed(() =>
 .related-searches span {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #cfe0ed;
+  border: 1px solid var(--theme-line, #cfe0ed);
   border-radius: 999px;
   padding: 8px 12px;
-  background: #fff;
-  color: #164087;
+  background: var(--theme-surface, #fff);
+  color: var(--theme-heading, #164087);
   font-weight: 700;
   font-size: 0.92rem;
 }
@@ -1177,7 +1177,7 @@ const electricianGalleryPhotos = computed(() =>
 
 .electrician-links-wrap {
   padding: 28px 20px 58px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
 }
 
 @media (max-width: 1060px) {

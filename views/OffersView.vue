@@ -109,14 +109,14 @@ const toArray = (value) => (Array.isArray(value) ? value : [])
 
 <style scoped>
 .offers-root {
-  background: #f9fbfc;
+  background: var(--theme-soft, #f9fbfc);
   min-height: 100vh;
   padding: 38px 0 24px 0;
 }
 .offers-title {
   text-align: center;
   font-size: 2.1rem;
-  color: #e92127;
+  color: var(--theme-alert, #e92127);
   font-weight: 900;
   margin-bottom: 36px;
   letter-spacing: 0.01em;
@@ -132,8 +132,8 @@ const toArray = (value) => (Array.isArray(value) ? value : [])
 }
 .offers-section-title {
   font-size: 1.28rem;
-  color: #044877;
-  background: #e6eef6;
+  color: var(--theme-heading, #044877);
+  background: var(--theme-tint, #e6eef6);
   font-weight: 700;
   padding: 14px 16px;
   border-radius: 7px;
@@ -147,8 +147,8 @@ const toArray = (value) => (Array.isArray(value) ? value : [])
   margin-bottom: 20px;
 }
 .offer-card {
-  background: #fff;
-  border: 1.5px solid #e6e8eb;
+  background: var(--theme-surface, #fff);
+  border: 1.5px solid var(--theme-line, #e6e8eb);
   border-radius: 11px;
   box-shadow: 0 4px 20px rgba(50,70,100,0.07);
   flex: 1 1 260px;
@@ -161,7 +161,7 @@ const toArray = (value) => (Array.isArray(value) ? value : [])
   gap: 11px;
 }
 .offer-card h3 {
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-size: 1.13rem;
   font-weight: 700;
   margin-bottom: 7px;
@@ -169,7 +169,7 @@ const toArray = (value) => (Array.isArray(value) ? value : [])
 .offer-price,
 .offer-price-set {
   font-size: 1.29rem;
-  color: #e92127;
+  color: var(--theme-alert, #e92127);
   font-weight: 800;
   margin-bottom: 7px;
   margin-top: 3px;
@@ -181,21 +181,21 @@ const toArray = (value) => (Array.isArray(value) ? value : [])
   list-style: none;
   padding: 0;
   margin: 0;
-  color: #26304a;
+  color: var(--theme-text, #26304a);
   font-size: 1.02rem;
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
 .icon-check {
-  color: #16bb45;
+  color: var(--theme-success, #16bb45);
   margin-right: 7px;
   vertical-align: middle;
 }
 .offer-advantages {
   margin: 14px 0 22px 0;
   padding-left: 2px;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-size: 1.04rem;
   list-style: none;
   display: flex;
@@ -208,19 +208,19 @@ const toArray = (value) => (Array.isArray(value) ? value : [])
   gap: 4px;
 }
 .offer-set {
-  background: #e9fff3;
+  background: var(--theme-success-bg, #e9fff3);
   border: 2px solid #20ba7c;
   margin-top: 16px;
 }
 .offer-set-desc {
-  color: #0d345a;
+  color: var(--theme-heading, #0d345a);
   font-size: 1.06rem;
   margin-top: 6px;
 }
 .offers-disclaimer {
   margin-top: 44px;
   font-size: 0.97rem;
-  color: #888;
+  color: var(--theme-muted, #888);
   text-align: center;
   opacity: 0.9;
 }
@@ -252,13 +252,13 @@ const toArray = (value) => (Array.isArray(value) ? value : [])
 }
 
 .btn-primary {
-  background: #e92127;
+  background: var(--theme-call, #e92127);
   color: #fff;
   box-shadow: 0 10px 24px rgba(233, 33, 39, 0.22);
 }
 
 .btn-secondary {
-  background: #25d366;
+  background: var(--theme-whatsapp, #25d366);
   color: #fff;
   box-shadow: 0 10px 24px rgba(37, 211, 102, 0.22);
 }

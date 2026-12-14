@@ -269,8 +269,8 @@ useHead(() => ({
 .electrician-area-page {
   width: 100%;
   min-height: 100vh;
-  background: #f8fafb;
-  color: #243648;
+  background: var(--theme-soft, #f8fafb);
+  color: var(--theme-text, #243648);
   overflow-x: hidden;
 }
 
@@ -342,11 +342,11 @@ useHead(() => ({
 }
 
 .area-band--white {
-  background: #fff;
+  background: var(--theme-surface, #fff);
 }
 
 .area-band--soft {
-  background: #f8fafb;
+  background: var(--theme-soft, #f8fafb);
 }
 
 .area-inner {
@@ -359,7 +359,7 @@ useHead(() => ({
 .area-two-col h2,
 .area-final-cta h2 {
   margin: 0 0 22px;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-size: 2rem;
   line-height: 1.2;
   font-weight: 850;
@@ -371,7 +371,7 @@ useHead(() => ({
 .area-final-cta p {
   max-width: 860px;
   margin: 0 auto 20px;
-  color: #263241;
+  color: var(--theme-text, #263241);
   font-size: 1.06rem;
   line-height: 1.66;
 }
@@ -389,9 +389,9 @@ useHead(() => ({
 
 .area-card,
 .area-link-card {
-  border: 1px solid rgba(4, 72, 119, 0.1);
+  border: 1px solid var(--theme-line, rgba(4, 72, 119, 0.1));
   border-radius: 8px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   box-shadow: 0 2px 8px rgba(22, 54, 77, 0.14);
 }
 
@@ -407,21 +407,21 @@ useHead(() => ({
 
 .area-card svg {
   flex: 0 0 auto;
-  color: #164087;
+  color: var(--theme-heading, #164087);
   margin-top: 2px;
 }
 
 .area-card p,
 .area-card li {
   margin: 0;
-  color: #263241;
+  color: var(--theme-text, #263241);
   font-size: 1.02rem;
   line-height: 1.62;
 }
 
 .area-card h3 {
   margin: 0 0 10px;
-  color: #164087;
+  color: var(--theme-heading, #164087);
   font-size: 1.16rem;
   line-height: 1.3;
 }
@@ -444,14 +444,14 @@ useHead(() => ({
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  color: #263241;
+  color: var(--theme-text, #263241);
   font-size: 1.03rem;
   line-height: 1.55;
 }
 
 .area-check-list svg {
   flex: 0 0 auto;
-  color: #269b7c;
+  color: var(--theme-success, #269b7c);
   margin-top: 2px;
 }
 
@@ -467,11 +467,11 @@ useHead(() => ({
 .area-searches span {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #cfe0ed;
+  border: 1px solid var(--theme-line, #cfe0ed);
   border-radius: 999px;
   padding: 8px 12px;
-  background: #fff;
-  color: #164087;
+  background: var(--theme-surface, #fff);
+  color: var(--theme-heading, #164087);
   font-weight: 750;
   font-size: 0.94rem;
   line-height: 1.25;
@@ -486,7 +486,7 @@ useHead(() => ({
   align-items: center;
   gap: 10px;
   padding: 14px 16px;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-weight: 800;
   text-decoration: none;
   transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
@@ -494,7 +494,7 @@ useHead(() => ({
 
 .area-link-card:hover,
 .area-link-card:focus-visible {
-  border-color: #044877;
+  border-color: var(--theme-link, #044877);
   transform: translateY(-2px);
   outline: none;
 }
@@ -547,8 +547,8 @@ useHead(() => ({
 
 .btn-primary {
   color: #fff;
-  background: #e92127;
-  border-color: #e92127;
+  background: var(--theme-call, #e92127);
+  border-color: var(--theme-call, #e92127);
 }
 
 .btn-primary:hover,
@@ -559,14 +559,14 @@ useHead(() => ({
 
 .btn-secondary {
   color: #fff;
-  background: #25d366;
-  border-color: #25d366;
+  background: var(--theme-whatsapp, #25d366);
+  border-color: var(--theme-whatsapp, #25d366);
 }
 
 .btn-secondary:hover,
 .btn-secondary:focus-visible {
-  background: #128c7e;
-  border-color: #128c7e;
+  background: var(--theme-whatsapp-hover, #128c7e);
+  border-color: var(--theme-whatsapp-hover, #128c7e);
 }
 
 .btn-light {

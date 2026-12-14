@@ -87,7 +87,7 @@ defineExpose({ openSettings })
 
 .settings-modal {
   position: relative;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 12px;
   max-width: 500px;
   width: 100%;
@@ -101,12 +101,12 @@ defineExpose({ openSettings })
   justify-content: space-between;
   align-items: center;
   padding: 20px 24px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--theme-line, #e2e8f0);
 }
 
 .settings-header h3 {
   margin: 0;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-size: 1.3rem;
   font-weight: 600;
 }
@@ -115,7 +115,7 @@ defineExpose({ openSettings })
   background: none;
   border: none;
   font-size: 1.5rem;
-  color: #64748b;
+  color: var(--theme-muted, #64748b);
   cursor: pointer;
   padding: 4px;
   border-radius: 4px;
@@ -123,8 +123,8 @@ defineExpose({ openSettings })
 }
 
 .close-btn:hover {
-  background: #f1f5f9;
-  color: #334155;
+  background: var(--theme-hover, #f1f5f9);
+  color: var(--theme-text, #334155);
 }
 
 .settings-content {
@@ -133,7 +133,7 @@ defineExpose({ openSettings })
 
 .settings-note {
   margin: 0 0 18px 0;
-  color: #475569;
+  color: var(--theme-muted, #475569);
   font-size: 0.92rem;
   line-height: 1.5;
 }
@@ -152,14 +152,14 @@ defineExpose({ openSettings })
 
 .cookie-info h4 {
   margin: 0 0 8px 0;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-size: 1.1rem;
   font-weight: 600;
 }
 
 .cookie-info p {
   margin: 0;
-  color: #64748b;
+  color: var(--theme-muted, #64748b);
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -168,7 +168,7 @@ defineExpose({ openSettings })
   display: flex;
   justify-content: flex-end;
   padding: 20px 24px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--theme-line, #e2e8f0);
 }
 
 .btn {
@@ -192,14 +192,14 @@ defineExpose({ openSettings })
 }
 
 .btn-secondary {
-  background: #f1f5f9;
-  color: #475569;
-  border: 1px solid #cbd5e1;
+  background: var(--theme-soft, #f1f5f9);
+  color: var(--theme-muted, #475569);
+  border: 1px solid var(--theme-line, #cbd5e1);
 }
 
 .btn-secondary:hover {
-  background: #e2e8f0;
-  color: #334155;
+  background: var(--theme-hover, #e2e8f0);
+  color: var(--theme-text, #334155);
 }
 
 .fade-enter-active,

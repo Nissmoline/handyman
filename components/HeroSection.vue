@@ -213,7 +213,7 @@ const handleBookClick = () => {
 <style scoped>
 .hero-root {
   width: 100%;
-  background: #fff;
+  background: var(--color-background);
   min-height: auto;
   position: relative;
   overflow-x: hidden;

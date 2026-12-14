@@ -136,7 +136,7 @@ useHead(() => ({
 
 .service-eyebrow {
   margin: 0 0 12px;
-  color: #e92127;
+  color: var(--theme-alert, #e92127);
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -156,15 +156,15 @@ useHead(() => ({
 }
 
 .faq-item {
-  border: 1px solid #dbe5ef;
+  border: 1px solid var(--theme-line, #dbe5ef);
   border-radius: 8px;
   padding: 18px;
-  background: #f8fbfd;
+  background: var(--theme-soft, #f8fbfd);
 }
 
 .faq-item h3 {
   margin-top: 0;
-  color: #044877;
+  color: var(--theme-heading, #044877);
 }
 
 .faq-item p {

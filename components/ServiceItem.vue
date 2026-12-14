@@ -39,9 +39,9 @@ defineProps({
   align-items: flex-start;
   gap: 1rem;
   padding: 1.2rem;
-  border: 1px solid rgba(4, 72, 119, 0.1);
+  border: 1px solid var(--theme-line, rgba(4, 72, 119, 0.1));
   border-radius: 8px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   color: inherit;
   text-decoration: none;
   box-shadow: 0 2px 8px rgba(22, 54, 77, 0.18);
@@ -50,7 +50,7 @@ defineProps({
 
 .service-item-link:hover,
 .service-item-link:focus-visible {
-  border-color: #044877;
+  border-color: var(--theme-link, #044877);
   box-shadow: 0 8px 22px rgba(22, 54, 77, 0.22);
   transform: translateY(-2px);
   outline: none;
@@ -63,9 +63,9 @@ defineProps({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #164087;
+  color: var(--theme-heading, #164087);
   border-radius: 8px;
-  background: #eaf3f7;
+  background: var(--theme-tint, #eaf3f7);
 }
 
 .service-copy {
@@ -77,7 +77,7 @@ defineProps({
 
 .service-title {
   margin: 0;
-  color: #164087;
+  color: var(--theme-heading, #164087);
   font-size: 1.05rem;
   font-weight: 800;
   line-height: 1.25;
@@ -85,13 +85,13 @@ defineProps({
 
 .service-description {
   margin: 0;
-  color: #233245;
+  color: var(--theme-text, #233245);
   font-size: 0.98rem;
   line-height: 1.5;
 }
 
 .service-cta {
-  color: #0b6ea8;
+  color: var(--theme-link, #0b6ea8);
   font-size: 0.95rem;
   font-weight: 700;
 }

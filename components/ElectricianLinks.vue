@@ -31,14 +31,14 @@ const linkItems = computed(() => {
 .electrician-links {
   margin: 40px 0;
   padding: 30px;
-  background: #f8f9fa;
+  background: var(--theme-soft, #f8f9fa);
   border-radius: 8px;
 }
 
 h2 {
   font-size: 1.8rem;
   font-weight: 700;
-  color: #164087;
+  color: var(--theme-heading, #164087);
   margin-bottom: 25px;
   text-align: center;
 }
@@ -50,7 +50,7 @@ h2 {
 }
 
 .link-card {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   padding: 20px;
   border-radius: 8px;
   text-decoration: none;
@@ -63,7 +63,7 @@ h2 {
 
 .link-card:hover,
 .link-card:focus-visible {
-  border-color: #044877;
+  border-color: var(--theme-link, #044877);
   transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(0,0,0,0.15);
   outline: none;
@@ -72,13 +72,13 @@ h2 {
 .link-card h3 {
   font-size: 1.2rem;
   font-weight: 700;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   margin-bottom: 10px;
 }
 
 .link-card p {
   font-size: 0.95rem;
-  color: #4b5563;
+  color: var(--theme-muted, #4b5563);
   line-height: 1.5;
   margin: 0;
 }

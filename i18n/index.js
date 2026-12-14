@@ -1,6 +1,7 @@
 ﻿import { createI18n } from 'vue-i18n';
 import el from './el.js';
 import en from './en.js';
+import { readPreference, writePreference } from '../utils/storage.js';
 
 const STORAGE_KEY = 'handyman:locale';
 export const supportedLocales = ['el', 'en'];
@@ -35,7 +36,7 @@ const detectBrowserLocale = () => {
 
 const resolveInitialLocale = () => {
   if (typeof window === 'undefined') return 'el';
-  const stored = window.localStorage.getItem(STORAGE_KEY);
+  const stored = readPreference(STORAGE_KEY);
   if (stored && supportedLocales.includes(stored)) return stored;
   return detectBrowserLocale();
 };
@@ -64,7 +65,7 @@ export const setLocale = (locale) => {
   i18n.global.locale.value = locale;
 
   if (typeof window !== 'undefined') {
-    window.localStorage.setItem(STORAGE_KEY, locale);
+    writePreference(STORAGE_KEY, locale);
   }
 
   if (typeof document !== 'undefined') {

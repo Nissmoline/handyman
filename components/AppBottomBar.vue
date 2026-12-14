@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
     display: flex; 
     justify-content: space-around; 
     align-items: center;
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); 
+    background: var(--theme-soft, linear-gradient(135deg, #ffffff 0%, #f8fafc 100%));
     border-top: 1px solid rgba(0, 0, 0, 0.08); 
     z-index: 10000;
     height: 60px; 
@@ -92,7 +92,7 @@ onBeforeUnmount(() => {
     border: none; 
     height: 100%;
     font-size: 1.5rem; 
-    color: #1179bf; 
+    color: var(--theme-link, #1179bf);
     transition: all 0.2s ease;
     position: relative;
     overflow: hidden;
@@ -138,7 +138,7 @@ onBeforeUnmount(() => {
   }
   
   .bar-btn:hover {
-    color: #0c5a8a;
+    color: var(--theme-link, #0c5a8a);
     transform: scale(1.05);
   }
   

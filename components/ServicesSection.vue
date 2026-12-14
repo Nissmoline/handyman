@@ -52,7 +52,7 @@ const services = computed(() =>
 
 .services-heading {
   text-align: center;
-  color: #164087;
+  color: var(--theme-heading, #164087);
   font-size: 2rem;
   font-weight: 800;
   margin-bottom: 0.75rem;
@@ -61,7 +61,7 @@ const services = computed(() =>
 .services-intro {
   max-width: 760px;
   margin: 0 auto 2rem;
-  color: #334155;
+  color: var(--theme-text, #334155);
   font-size: 1.05rem;
   line-height: 1.6;
   text-align: center;

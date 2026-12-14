@@ -116,7 +116,7 @@ const contactBlock = computed(() => {
   padding: 120px 20px 80px;
   max-width: 1100px;
   margin: 0 auto;
-  color: #1f2a37;
+  color: var(--theme-text, #1f2a37);
 }
 
 .impressum-hero {
@@ -128,14 +128,14 @@ const contactBlock = computed(() => {
   text-transform: uppercase;
   font-size: 0.82rem;
   letter-spacing: 0.3em;
-  color: #269b7c;
+  color: var(--theme-success, #269b7c);
   font-weight: 700;
   margin-bottom: 14px;
 }
 
 .impressum-hero h1 {
   font-size: clamp(2rem, 3vw, 2.75rem);
-  color: #044877;
+  color: var(--theme-heading, #044877);
   margin-bottom: 16px;
 }
 
@@ -144,7 +144,7 @@ const contactBlock = computed(() => {
   max-width: 720px;
   margin: 0 auto;
   line-height: 1.6;
-  color: #3b4857;
+  color: var(--theme-text, #3b4857);
 }
 
 .impressum-highlights {
@@ -158,9 +158,9 @@ const contactBlock = computed(() => {
 }
 
 .impressum-highlights li {
-  background: #edf6ff;
-  border: 1px solid #cfe4ff;
-  color: #0b395f;
+  background: var(--theme-tint, #edf6ff);
+  border: 1px solid var(--theme-line, #cfe4ff);
+  color: var(--theme-heading, #0b395f);
   border-radius: 999px;
   padding: 10px 18px;
   font-size: 0.95rem;
@@ -168,7 +168,7 @@ const contactBlock = computed(() => {
 
 .impressum-updated {
   margin-top: 24px;
-  color: #65748b;
+  color: var(--theme-muted, #65748b);
   font-size: 0.95rem;
 }
 
@@ -180,22 +180,22 @@ const contactBlock = computed(() => {
 }
 
 .info-card {
-  border: 1px solid #dbe5ef;
+  border: 1px solid var(--theme-line, #dbe5ef);
   border-radius: 18px;
   padding: 28px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   box-shadow: 0 12px 30px rgba(4, 72, 119, 0.08);
 }
 
 .info-card__header h2 {
   margin: 0 0 10px;
   font-size: 1.3rem;
-  color: #04385f;
+  color: var(--theme-heading, #04385f);
 }
 
 .info-card__header p {
   margin: 0 0 16px;
-  color: #4c5a6b;
+  color: var(--theme-muted, #4c5a6b);
   line-height: 1.5;
 }
 
@@ -218,17 +218,17 @@ const contactBlock = computed(() => {
 
 .info-card__row dt {
   font-weight: 600;
-  color: #304154;
+  color: var(--theme-text, #304154);
 }
 
 .info-card__row dd {
   margin: 0;
-  color: #18212b;
+  color: var(--theme-text, #18212b);
   word-break: break-word;
 }
 
 .info-card__row a {
-  color: #0c6ba8;
+  color: var(--theme-link, #0c6ba8);
   text-decoration: none;
   font-weight: 600;
 }
@@ -240,7 +240,7 @@ const contactBlock = computed(() => {
 .info-card__note {
   margin-top: 18px;
   font-size: 0.92rem;
-  color: #65748b;
+  color: var(--theme-muted, #65748b);
 }
 
 .impressum-details {
@@ -254,12 +254,12 @@ const contactBlock = computed(() => {
   padding: 28px;
   border-radius: 16px;
   background: linear-gradient(135deg, rgba(4, 72, 119, 0.05), rgba(38, 155, 124, 0.08));
-  border: 1px solid rgba(4, 72, 119, 0.12);
+  border: 1px solid var(--theme-line, rgba(4, 72, 119, 0.12));
 }
 
 .detail-block h3 {
   margin-top: 0;
-  color: #04385f;
+  color: var(--theme-heading, #04385f);
   font-size: 1.2rem;
 }
 
@@ -271,7 +271,7 @@ const contactBlock = computed(() => {
 .detail-block ul {
   margin: 12px 0 0;
   padding-left: 20px;
-  color: #1d2a36;
+  color: var(--theme-text, #1d2a36);
 }
 
 .impressum-legal {
@@ -314,14 +314,14 @@ const contactBlock = computed(() => {
   gap: 24px;
   align-items: center;
   padding: 32px;
-  border: 1px solid #d0f1e4;
+  border: 1px solid var(--theme-line, #d0f1e4);
   border-radius: 18px;
-  background: #f3fcf9;
+  background: var(--theme-success-bg, #f3fcf9);
 }
 
 .impressum-contact h2 {
   margin: 8px 0;
-  color: #04385f;
+  color: var(--theme-heading, #04385f);
 }
 
 .impressum-contact p {
@@ -372,9 +372,9 @@ const contactBlock = computed(() => {
 }
 
 .contact-link--secondary {
-  border-color: #0b74c2;
-  color: #0b74c2;
-  background: #fff;
+  border-color: var(--theme-link, #0b74c2);
+  color: var(--theme-link, #0b74c2);
+  background: var(--theme-surface, #fff);
 }
 
 .contact-link--secondary:hover {

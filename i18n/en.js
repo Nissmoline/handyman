@@ -35,6 +35,8 @@
     },
     languageLabel: 'Language selection',
     aria: {
+      lightTheme: 'Switch to light mode',
+      darkTheme: 'Switch to dark mode',
       call: 'Call us',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',

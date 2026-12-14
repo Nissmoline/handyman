@@ -50,13 +50,13 @@ const faqsList = computed(() => {
 .faq-item {
   margin-bottom: 30px;
   padding: 25px;
-  background: #f8f9fa;
+  background: var(--theme-soft, #f8f9fa);
   border-radius: 12px;
-  border-left: 4px solid #044877;
+  border-left: 4px solid var(--theme-link, #044877);
 }
 
 .faq-item h3 {
-  color: #044877;
+  color: var(--theme-heading, #044877);
   margin-bottom: 15px;
   font-size: 1.3rem;
   font-weight: 600;
@@ -70,7 +70,7 @@ const faqsList = computed(() => {
 .contact-section {
   margin-top: 40px;
   padding: 30px;
-  background: #e8f5e8;
+  background: var(--theme-success-bg, #e8f5e8);
   border-radius: 12px;
   border-left: 4px solid #28a745;
   text-align: center;

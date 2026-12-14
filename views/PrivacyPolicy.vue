@@ -78,9 +78,9 @@
 .privacy-item {
   margin: 28px 0;
   padding: 24px;
-  background: #fff;
-  border: 1px solid #dbe5ef;
-  border-left: 4px solid #044877;
+  background: var(--theme-surface, #fff);
+  border: 1px solid var(--theme-line, #dbe5ef);
+  border-left: 4px solid var(--theme-link, #044877);
   border-radius: 8px;
   box-shadow: 0 8px 24px rgba(4, 72, 119, 0.08);
 }
@@ -90,7 +90,7 @@
 }
 
 .contact-info {
-  background: #f8fafc;
+  background: var(--theme-soft, #f8fafc);
   padding: 18px;
   border-radius: 8px;
   margin-top: 16px;
@@ -101,7 +101,7 @@
 }
 
 .contact-info a {
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-weight: 700;
   text-decoration: none;
 }
@@ -112,6 +112,6 @@
 
 .last-updated {
   text-align: center;
-  color: #475569;
+  color: var(--theme-muted, #475569);
 }
 </style>

@@ -1,7 +1,6 @@
 ﻿<script setup>
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import emailjs from '@emailjs/browser'
 import Multiselect from '@vueform/multiselect'
 import '@vueform/multiselect/themes/default.css'
 
@@ -84,6 +83,8 @@ const submitForm = async () => {
   error.value = ''
 
   try {
+    // EmailJS probes localStorage on import, which can fail in private windows.
+    const { default: emailjs } = await import('@emailjs/browser')
     await emailjs.send(
       'service_4iwmnq9',
       'template_h7kwe4j',
@@ -214,13 +215,20 @@ const submitForm = async () => {
 }
 
 .popup-window {
-  background: #fff;
+  --ms-bg: var(--theme-soft, #fff);
+  --ms-dropdown-bg: var(--ms-bg);
+  --ms-border-color: var(--theme-line, #d1d5db);
+  --ms-dropdown-border-color: var(--ms-border-color);
+  --ms-placeholder-color: var(--theme-muted, #64748b);
+  --ms-option-bg-pointed: var(--theme-hover, #f3f4f6);
+  --ms-option-color-pointed: var(--theme-text, #1f2937);
+  background: var(--theme-surface, #fff);
   border-radius: 18px;
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.14);
   padding: 34px 28px 18px 28px;
   min-width: 320px;
   max-width: 92vw;
-  color: #022e44;
+  color: var(--theme-text, #022e44);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -281,10 +289,16 @@ const submitForm = async () => {
   font-size: 1rem;
 }
 .popup-window input {
+  background: var(--theme-soft, #fff);
+  color: inherit;
   padding: 7px 10px;
   border-radius: 5px;
-  border: 1.2px solid #c9d6e1;
+  border: 1.2px solid var(--theme-line, #c9d6e1);
   font-size: 1.05rem;
+}
+.popup-window input::placeholder {
+  color: var(--theme-muted, #64748b);
+  opacity: 1;
 }
 .popup-actions {
   display: flex;
@@ -304,7 +318,7 @@ const submitForm = async () => {
   font-size: 1.07rem;
   border: 2px solid #fff;
   background: transparent;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   cursor: pointer;
   font-weight: 500;
   transition: 0.19s;
@@ -315,7 +329,7 @@ const submitForm = async () => {
 }
 .btn-outline {
   background: transparent;
-  border: 2px solid #044877;
+  border: 2px solid var(--theme-link, #044877);
 }
 .btn-outline:hover:enabled {
   background: #044877;
@@ -330,7 +344,7 @@ const submitForm = async () => {
   display: inline-block;
   width: 22px;
   height: 22px;
-  border: 2.5px solid #044877;
+  border: 2.5px solid var(--theme-link, #044877);
   border-top: 2.5px solid #fff;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -344,7 +358,7 @@ const submitForm = async () => {
 }
 
 .error {
-  color: #e92127;
+  color: var(--theme-alert, #e92127);
   font-size: 1.02em;
   margin-top: 10px;
   text-align: center;
@@ -377,7 +391,7 @@ const submitForm = async () => {
     padding: 12px 16px;
     font-size: 1rem;
     border-radius: 8px;
-    border: 1px solid #c9d6e1;
+    border: 1px solid var(--theme-line, #c9d6e1);
   }
   
   .popup-actions {

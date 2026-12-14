@@ -1,11 +1,12 @@
 ﻿<script setup>
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Menu as LucideMenu, X as LucideX, ChevronDown } from 'lucide-vue-next'
-import { Phone } from 'lucide-vue-next'
+import { Moon, Phone, Sun } from 'lucide-vue-next'
 import logoUrl from '/icons/favicon-48x48.png'
 import { setLocale, supportedLocales } from '@/i18n'
+import { readPreference, writePreference } from '@/utils/storage'
 
 const services = [
   { labelKey: 'header.servicesMenu.electrician', path: '/electrician' },
@@ -39,6 +40,22 @@ const lastScrollY = ref(0)
 
 const { t, locale } = useI18n()
 const availableLocales = supportedLocales
+const darkMode = ref(false)
+const themeLabel = computed(() => t(darkMode.value ? 'header.aria.lightTheme' : 'header.aria.darkTheme'))
+let systemTheme
+
+const applyTheme = (dark) => {
+  darkMode.value = dark
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+}
+
+const followSystemTheme = (event) => applyTheme(event.matches)
+
+const toggleTheme = () => {
+  systemTheme?.removeEventListener('change', followSystemTheme)
+  applyTheme(!darkMode.value)
+  writePreference('handyman:theme', document.documentElement.dataset.theme)
+}
 
 const onResize = () => {
   isMobile.value = window.innerWidth <= 1024
@@ -60,12 +77,21 @@ const handleScroll = () => {
 }
 
 onMounted(() => {
+  const saved = readPreference('handyman:theme')
+  if (saved === 'light' || saved === 'dark') {
+    applyTheme(saved === 'dark')
+  } else {
+    systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
+    applyTheme(systemTheme.matches)
+    systemTheme.addEventListener('change', followSystemTheme)
+  }
   onResize()
   window.addEventListener('resize', onResize)
   window.addEventListener('scroll', handleScroll, { passive: true })
 })
 
 onUnmounted(() => {
+  systemTheme?.removeEventListener('change', followSystemTheme)
   window.removeEventListener('resize', onResize)
   window.removeEventListener('scroll', handleScroll)
 })
@@ -163,6 +189,16 @@ watch(
       </nav>
 
       <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          :aria-label="themeLabel"
+          :title="themeLabel"
+          @click="toggleTheme"
+        >
+          <Sun v-if="darkMode" :size="22" aria-hidden="true" />
+          <Moon v-else :size="21" aria-hidden="true" />
+        </button>
         <div class="language-toggle" role="group" :aria-label="t('header.languageLabel')">
           <button
             v-for="lang in availableLocales"
@@ -289,7 +325,7 @@ watch(
   z-index: 10;
   width: 100%;
   min-height: 66px;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--theme-soft, rgba(255, 255, 255, 0.95));
   backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(17, 121, 191, 0.08);
   padding: 0 48px;
@@ -320,6 +356,9 @@ watch(
   padding-right: 16px;
   text-decoration: none;
 }
+.logo, .drawer-logo {
+  background: #fff;
+}
 .logo {
   width: 42px;
   height: 42px;
@@ -331,15 +370,13 @@ watch(
   display: flex;
   gap: 32px;
   align-items: center;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  margin-left: auto;
 }
 .nav-desktop a,
 .nav-desktop .active {
   font-size: 1.05rem;
   font-weight: 600;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   text-decoration: none;
   padding: 8px 14px;
   border-radius: 9px;
@@ -348,8 +385,8 @@ watch(
 }
 .nav-desktop a:hover,
 .nav-desktop .active {
-  background: #eaf3f7;
-  color: #0c385e;
+  background: var(--theme-hover, #eaf3f7);
+  color: var(--theme-heading, #0c385e);
 }
 
 .dropdown {
@@ -361,7 +398,7 @@ watch(
   font-family: inherit;
   font-size: 1.05rem;
   font-weight: 600;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -372,7 +409,7 @@ watch(
   position: absolute;
   top: 100%;
   left: 0;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 8px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   padding: 8px 0;
@@ -382,12 +419,12 @@ watch(
 .dropdown-item {
   display: block;
   padding: 10px 20px;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   text-decoration: none;
   font-size: 1rem;
 }
 .dropdown-item:hover {
-  background: #eaf3f7;
+  background: var(--theme-hover, #eaf3f7);
 }
 
 .header-actions {
@@ -396,6 +433,30 @@ watch(
   gap: 16px;
   margin-left: auto;
 }
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: var(--theme-tint, #f0f7fc);
+  color: var(--theme-sun, #07558b);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  background: var(--theme-hover, #deeffb);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (max-width: 1150px) {
+  .nav-desktop, .header-actions {
+    gap: 8px;
+  }
+}
 
 .language-toggle {
   display: inline-flex;
@@ -403,7 +464,7 @@ watch(
   gap: 4px;
   padding: 2px;
   border-radius: 999px;
-  background: #f4fcff;
+  background: var(--theme-tint, #f4fcff);
   border: 1px solid rgba(17, 121, 191, 0.25);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
@@ -416,7 +477,7 @@ watch(
 .language-toggle__btn {
   border: none;
   background: transparent;
-  color: #1179bf;
+  color: var(--theme-link, #1179bf);
   font-weight: 600;
   font-size: 0.9rem;
   padding: 4px 12px;
@@ -448,8 +509,8 @@ watch(
 }
 .language-toggle__btn:hover,
 .language-toggle__btn:focus {
-  background: #e3f2fc;
-  color: #0c385e;
+  background: var(--theme-hover, #e3f2fc);
+  color: var(--theme-heading, #0c385e);
   transform: scale(1.05) translateY(-1px);
   box-shadow: 0 4px 12px rgba(17, 121, 191, 0.2), 0 0 20px rgba(17, 121, 191, 0.1);
   animation: hover-bounce 0.3s ease-out;
@@ -491,9 +552,9 @@ watch(
   gap: 9px;
   font-size: 1.05rem;
   font-weight: 600;
-  color: #1179bf;
+  color: var(--theme-link, #1179bf);
   text-decoration: none;
-  background: #f4fcff;
+  background: var(--theme-tint, #f4fcff);
   padding: 9px 16px;
   border-radius: 11px;
   box-shadow: 0 2px 8px rgba(0, 144, 224, 0.13);
@@ -501,8 +562,8 @@ watch(
 }
 .phone-link:hover,
 .phone-link:focus {
-  background: #e3f2fc;
-  color: #08446e;
+  background: var(--theme-hover, #e3f2fc);
+  color: var(--theme-heading, #08446e);
   box-shadow: 0 4px 16px rgba(17, 121, 191, 0.15);
 }
 
@@ -514,7 +575,7 @@ watch(
   border-radius: 8px;
 }
 .burger:hover {
-  background: #f0f7fa;
+  background: var(--theme-hover, #f0f7fa);
 }
 
 .drawer-wrapper {
@@ -535,7 +596,7 @@ watch(
   height: 100vh;
   width: 85vw;
   max-width: 380px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 18px 0 0 18px;
   padding: 36px 32px 28px 24px;
   box-shadow: -16px 0 32px 8px rgba(4, 72, 119, 0.14), 0 2px 24px rgba(19, 40, 56, 0.18);
@@ -563,14 +624,14 @@ watch(
   border: none;
   padding: 3px 8px;
   cursor: pointer;
-  color: #15364d;
+  color: var(--theme-heading, #15364d);
   font-size: 2rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   transform: scale(1);
   border-radius: 50%;
 }
 .close:hover {
-  color: #e92127;
+  color: var(--theme-alert, #e92127);
   transform: scale(1.1);
   background: rgba(233, 33, 39, 0.1);
 }
@@ -584,7 +645,7 @@ watch(
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 12px;
-  color: #0c385e;
+  color: var(--theme-heading, #0c385e);
 }
 .language-toggle--drawer {
   width: fit-content;
@@ -595,7 +656,7 @@ watch(
   margin-bottom: 20px;
   font-size: 1.17rem;
   font-weight: 600;
-  color: #163d63;
+  color: var(--theme-heading, #163d63);
   padding: 12px 16px;
   text-decoration: none;
   border-radius: 8px;
@@ -606,8 +667,8 @@ watch(
 }
 .drawer-link--button {
   width: 100%;
-  border: 1px solid rgba(4, 72, 119, 0.1);
-  background: #fff;
+  border: 1px solid var(--theme-line, rgba(4, 72, 119, 0.1));
+  background: var(--theme-surface, #fff);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -617,15 +678,15 @@ watch(
 }
 .drawer-link:hover,
 .drawer-link.active {
-  background: #eaf3f7;
-  color: #0c385e;
+  background: var(--theme-hover, #eaf3f7);
+  color: var(--theme-heading, #0c385e);
   transform: translateX(4px);
 }
 .drawer-link.submenu-item {
   position: relative;
   margin-bottom: 10px;
   border: 1px solid rgba(17, 121, 191, 0.12);
-  background: #f8fcff;
+  background: var(--theme-tint, #f8fcff);
   font-size: 1.02rem;
   font-weight: 500;
   padding: 11px 16px 11px 20px;
@@ -662,18 +723,18 @@ watch(
   margin-top: 30px;
   font-size: 1.05rem;
   font-weight: 600;
-  color: #1179bf;
+  color: var(--theme-link, #1179bf);
   text-decoration: none;
   padding: 12px 4px;
   border-radius: 8px;
-  background: #f4fcff;
+  background: var(--theme-tint, #f4fcff);
   box-shadow: 0 2px 8px rgba(0, 144, 224, 0.1);
   justify-content: center;
 }
 .phone-link-drawer:hover,
 .phone-link-drawer:focus {
-  background: #e3f2fc;
-  color: #08446e;
+  background: var(--theme-hover, #e3f2fc);
+  color: var(--theme-heading, #08446e);
   box-shadow: 0 4px 16px rgba(17, 121, 191, 0.12);
 }
 
@@ -685,7 +746,7 @@ watch(
   margin-bottom: 2px;
 }
 .mobile-social-link {
-  color: #1179bf;
+  color: var(--theme-link, #1179bf);
   font-size: 1.45em;
   transition: color 0.18s, transform 0.18s;
   display: flex;
@@ -839,7 +900,7 @@ watch(
     padding: 8px 12px;
     font-size: 1rem;
     border-radius: 8px;
-    background: linear-gradient(135deg, #f4fcff 0%, #e3f2fc 100%);
+    background: var(--theme-tint, linear-gradient(135deg, #f4fcff 0%, #e3f2fc 100%));
   }
 }
 

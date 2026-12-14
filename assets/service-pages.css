@@ -1,6 +1,6 @@
 .service-page {
   padding: 104px 20px 56px;
-  background: #f8fafb;
+  background: var(--theme-soft, #f8fafb);
   min-height: 100vh;
 }
 
@@ -12,7 +12,7 @@
 .service-container h1 {
   font-size: 2.45rem;
   font-weight: 800;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   margin: 0 0 28px;
   line-height: 1.12;
   text-align: center;
@@ -21,7 +21,7 @@
 .service-container h2 {
   font-size: 1.65rem;
   font-weight: 800;
-  color: #164087;
+  color: var(--theme-heading, #164087);
   margin-top: 40px;
   margin-bottom: 18px;
   line-height: 1.25;
@@ -30,7 +30,7 @@
 .service-container h3 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #164087;
+  color: var(--theme-heading, #164087);
   margin-top: 24px;
   margin-bottom: 12px;
   line-height: 1.3;
@@ -39,14 +39,14 @@
 .service-container p {
   font-size: 1.08rem;
   line-height: 1.65;
-  color: #263241;
+  color: var(--theme-text, #263241);
   margin-bottom: 18px;
 }
 
 .service-container ul {
   font-size: 1.05rem;
   line-height: 1.6;
-  color: #263241;
+  color: var(--theme-text, #263241);
   padding-left: 24px;
   margin-bottom: 20px;
 }
@@ -61,25 +61,25 @@
 .why-choose-us,
 .emergency-info,
 .pricing-info {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 8px;
   padding: 24px;
   margin: 32px 0;
-  border: 1px solid #dbe5ef;
-  border-left: 4px solid #044877;
+  border: 1px solid var(--theme-line, #dbe5ef);
+  border-left: 4px solid var(--theme-link, #044877);
   box-shadow: 0 8px 24px rgba(4, 72, 119, 0.08);
 }
 
 .emergency-section,
 .emergency-info {
   border-left-color: #e92127;
-  background: #fff8f8;
+  background: var(--theme-alert-bg, #fff8f8);
 }
 
 .service-areas,
 .why-choose-us {
   border-left-color: #269b7c;
-  background: #f4fbf8;
+  background: var(--theme-success-bg, #f4fbf8);
 }
 
 .contact-buttons {
@@ -114,9 +114,9 @@
 }
 
 .btn-primary {
-  background-color: #e92127;
+  background-color: var(--theme-call, #e92127);
   color: #fff;
-  border-color: #e92127;
+  border-color: var(--theme-call, #e92127);
   box-shadow: 0 10px 24px rgba(233, 33, 39, 0.22);
 }
 
@@ -127,16 +127,16 @@
 }
 
 .btn-secondary {
-  background-color: #25d366;
+  background-color: var(--theme-whatsapp, #25d366);
   color: #fff;
-  border-color: #25d366;
+  border-color: var(--theme-whatsapp, #25d366);
   box-shadow: 0 10px 24px rgba(37, 211, 102, 0.22);
 }
 
 .btn-secondary:hover,
 .btn-secondary:focus-visible {
-  background-color: #128c7e;
-  border-color: #128c7e;
+  background-color: var(--theme-whatsapp-hover, #128c7e);
+  border-color: var(--theme-whatsapp-hover, #128c7e);
 }
 
 @media (max-width: 768px) {

@@ -124,8 +124,8 @@ function openSettings() {
 
 .cookie-content {
   padding: 20px;
-  background: #fff;
-  border: 1px solid #e6e8eb;
+  background: var(--theme-surface, #fff);
+  border: 1px solid var(--theme-line, #e6e8eb);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
   border-radius: 16px;
   max-width: 560px;
@@ -136,23 +136,23 @@ function openSettings() {
 
 .cookie-header h3 {
   margin: 0 0 12px 0;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-size: 1.2rem;
   font-weight: 600;
 }
 
 .cookie-header p {
   margin: 0 0 16px 0;
-  color: #4a5568;
+  color: var(--theme-muted, #4a5568);
   font-size: 0.9rem;
 }
 
 .cookie-details {
-  background: #f8fafc;
+  background: var(--theme-soft, #f8fafc);
   border-radius: 8px;
   padding: 16px;
   margin: 16px 0;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--theme-line, #e2e8f0);
 }
 
 .cookie-type {
@@ -165,14 +165,14 @@ function openSettings() {
 
 .cookie-type h4 {
   margin: 0 0 6px 0;
-  color: #044877;
+  color: var(--theme-heading, #044877);
   font-size: 1rem;
   font-weight: 600;
 }
 
 .cookie-type p {
   margin: 0;
-  color: #64748b;
+  color: var(--theme-muted, #64748b);
   font-size: 0.85rem;
 }
 
@@ -214,8 +214,8 @@ function openSettings() {
 
 .cookie-btn-secondary {
   background: transparent;
-  color: #044877;
-  border: 1px solid #044877;
+  color: var(--theme-heading, #044877);
+  border: 1px solid var(--theme-link, #044877);
   align-self: flex-start;
   font-size: 0.85rem;
   padding: 8px 12px;
@@ -232,7 +232,7 @@ function openSettings() {
 }
 
 .cookie-settings-link {
-  color: #044877;
+  color: var(--theme-heading, #044877);
   text-decoration: none;
   font-size: 0.85rem;
   border-bottom: 1px solid transparent;
@@ -240,7 +240,7 @@ function openSettings() {
 }
 
 .cookie-settings-link:hover {
-  border-bottom-color: #044877;
+  border-bottom-color: var(--theme-link, #044877);
 }
 
 .fade-enter-active,

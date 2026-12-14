@@ -283,56 +283,6 @@
   }
 }
 
-/* ===== DARK MODE ENHANCEMENTS ===== */
-@media (prefers-color-scheme: dark) and (max-width: 768px) {
-  .service-item {
-    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  
-  .service-title {
-    color: #e2e8f0;
-  }
-  
-  .service-description {
-    color: #a0aec0;
-  }
-  
-  .mobile-drawer {
-    background: linear-gradient(180deg, #1a202c 0%, #2d3748 100%);
-  }
-  
-  .drawer-link {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  
-  .drawer-link:hover {
-    background: rgba(255, 255, 255, 0.1);
-  }
-  
-  .popup-window {
-    background: #1a202c;
-    color: #e2e8f0;
-  }
-  
-  .popup-window input,
-  .popup-window textarea {
-    background: #2d3748;
-    border: 1px solid #4a5568;
-    color: #e2e8f0;
-  }
-  
-  .btn {
-    border-color: #4a5568;
-    color: #e2e8f0;
-  }
-  
-  .btn:hover {
-    background: #4a5568;
-  }
-}
-
 /* ===== FINAL POLISH ===== */
 @media (max-width: 768px) {
   /* Ensure proper spacing */

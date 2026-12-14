@@ -1,5 +1,6 @@
 ﻿/* color palette from <https://github.com/vuejs/theme> */
 :root {
+  color-scheme: only light;
   --vt-c-white: #ffffff;
   --vt-c-white-soft: #f8f8f8;
   --vt-c-white-mute: #f2f2f2;
@@ -36,18 +37,31 @@
   --section-gap: 160px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: var(--vt-c-black);
-    --color-background-soft: var(--vt-c-black-soft);
-    --color-background-mute: var(--vt-c-black-mute);
-
-    --color-border: var(--vt-c-divider-dark-2);
-    --color-border-hover: var(--vt-c-divider-dark-1);
-
-    --color-heading: var(--vt-c-text-dark-1);
-    --color-text: var(--vt-c-text-dark-2);
-  }
+/* Components use their original light colors as fallbacks. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #0e1926;
+  --color-text: #e2ebf5;
+  --color-heading: #b6deff;
+  --theme-text: var(--color-text);
+  --theme-heading: var(--color-heading);
+  --theme-muted: #c1d1e0;
+  --theme-link: #8ed3ff;
+  --theme-soft: #122234;
+  --theme-surface: #1a3045;
+  --theme-tint: #213e59;
+  --theme-hover: #305470;
+  --theme-line: #45627a;
+  --theme-alert: #ff9a9f;
+  --theme-alert-bg: #37222f;
+  --theme-success: #86e6c3;
+  --theme-success-bg: #12362f;
+  --theme-sun: #ffcf34;
+  --theme-call: #d11e27;
+  --theme-whatsapp: #087644;
+  --theme-whatsapp-hover: #075e54;
+  --color-accent: var(--theme-success);
+  --color-accent-hover: #bcffdf;
 }
 
 *,
@@ -92,9 +106,6 @@ body {
   min-height: 100vh;
   color: var(--color-text);
   background: var(--color-background);
-  transition:
-    color 0.5s,
-    background-color 0.5s;
   line-height: 1.6;
   font-family:
     Inter,

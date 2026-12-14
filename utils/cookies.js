@@ -1,12 +1,14 @@
+import { readPreference, writePreference } from './storage.js'
+
 export const CookieManager = {
   hasConsent() {
-    const consent = localStorage.getItem('cookie_consent')
+    const consent = readPreference('cookie_consent')
     return consent === 'all'
   },
 
   setConsent() {
-    localStorage.setItem('cookie_consent', 'all')
-    localStorage.setItem('cookie_consent_date', new Date().toISOString())
+    writePreference('cookie_consent', 'all')
+    writePreference('cookie_consent_date', new Date().toISOString())
     this.enableAnalytics()
   },
 
@@ -39,12 +41,12 @@ export const CookieManager = {
   },
 
   getConsentDate() {
-    return localStorage.getItem('cookie_consent_date')
+    return readPreference('cookie_consent_date')
   },
 
   clearConsent() {
-    localStorage.removeItem('cookie_consent')
-    localStorage.removeItem('cookie_consent_date')
+    writePreference('cookie_consent', null)
+    writePreference('cookie_consent_date', null)
     this.disableAnalytics()
   },
 

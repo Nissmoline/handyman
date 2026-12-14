@@ -30,12 +30,12 @@ const { locale } = useI18n()
   gap: 16px;
   padding: 80px 24px;
   text-align: center;
-  color: #243648;
+  color: var(--theme-text, #243648);
 }
 
 .not-found__code {
   margin: 0;
-  color: #1179bf;
+  color: var(--theme-link, #1179bf);
   font-size: clamp(4rem, 12vw, 8rem);
   font-weight: 900;
   line-height: 1;
